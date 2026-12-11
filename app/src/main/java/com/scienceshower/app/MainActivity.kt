@@ -30,6 +30,14 @@ import org.xmlpull.v1.XmlPullParser
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Locale
+import com.scienceshower.app.ui.theme.ScienceShowerTheme
+import com.scienceshower.app.ui.theme.Pink
+import com.scienceshower.app.ui.theme.DeepPink
+import com.scienceshower.app.ui.theme.BeigeWhite
+import com.scienceshower.app.ui.theme.WarmWhite
+import com.scienceshower.app.ui.theme.Ink
+import com.scienceshower.app.ui.theme.SoftBeige
+import com.scienceshower.app.ui.theme.MutedInk
 
 data class Article(
     val id: String, val title: String, val link: String, val description: String,
