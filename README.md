@@ -29,7 +29,7 @@ Native Android app built with Kotlin and Jetpack Compose. Package: `com.sciences
 
 ## Build
 Open this folder in Android Studio with JDK 17, sync Gradle and run `app`.
-The Actions workflow uses Gradle 8.9 and JDK 17.
+The Actions workflow uses Gradle 8.13 and JDK 17.
 
 ## GitHub Actions
 Push to `main`/`master`, open a PR, or run the workflow manually. It runs unit tests, lint and builds a debug APK artifact. Push a `v*` tag to publish a GitHub Release with the release APK.
