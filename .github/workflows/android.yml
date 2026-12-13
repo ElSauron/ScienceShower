@@ -52,7 +52,16 @@ jobs:
         run: gradle --no-daemon projects
 
       - name: Run unit tests
-        run: gradle --no-daemon :app:testDebugUnitTest
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle --no-daemon :app:testDebugUnitTest 2>&1 | tee build.log
+
+      - name: Summarize build errors
+        if: failure()
+        shell: bash
+        run: |
+          grep -E "^e: |error:|What went wrong|Could not|Execution failed|requires|minSdk|compileSdk" -A2 build.log | head -60 | cut -c1-300 | while IFS= read -r line; do echo "::error::$line"; done || true
 
       - name: Run Android Lint
         run: gradle --no-daemon :app:lintDebug
